@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioinformatics-toolkit"
+version = "0.1.0"
+description = "Educational sequence analysis and computational genomics utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+authors = [{name = "Jason Li"}]
+keywords = ["bioinformatics", "genomics", "sequence-analysis", "rosalind"]
+
+[project.scripts]
+bioinfo = "bioinformatics_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
