@@ -1,4 +1,4 @@
-"""Overlap graphs, single-substitution read correction, and toy assembly."""
+"""Overlap graphs, single-substitution read correction, and read assembly."""
 
 from collections import Counter, defaultdict
 from typing import Sequence
@@ -70,8 +70,8 @@ def assemble_reads(reads: Sequence[str]) -> str:
     """LONG — assemble reads under a unique long-overlap chain assumption.
 
     Duplicate/contained reads are removed. For each read the best suffix-prefix
-    overlap must exceed half of both reads. Reject ambiguous/disconnected chains
-    rather than pretending to solve general shortest-superstring assembly.
+    overlap must exceed half of both reads. Ambiguous or disconnected chains
+    raise ValueError.
     """
     reads = list(dict.fromkeys(dna_sequence(r, allow_empty=False) for r in reads))
     if not reads:

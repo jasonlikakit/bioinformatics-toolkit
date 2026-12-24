@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bioinformatics-toolkit"
 version = "0.1.0"
-description = "Educational sequence analysis and computational genomics utilities"
+description = "Rosalind solutions as a Python library and CLI"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

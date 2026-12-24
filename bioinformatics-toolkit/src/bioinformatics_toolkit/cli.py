@@ -176,7 +176,7 @@ def solve(problem: str, text: str, *, k: int | None = None, sparse: bool = False
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="bioinfo",
-                                     description="Educational bioinformatics and sequence analysis toolkit")
+                                     description="Bioinformatics and sequence analysis toolkit")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("list", help="List all 27 problem IDs and operations")
     solver = subparsers.add_parser("solve", help="Run a specific algorithm on a file or stdin")

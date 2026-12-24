@@ -65,8 +65,7 @@ def protein_mass(protein: str) -> float:
 def splice_dna(dna: str, introns: Sequence[str]) -> str:
     """Remove exact intron occurrences from original coordinates.
 
-    This is the educational exact-match splicing model, not a splice-site
-    predictor. Introns absent from the input cause a clear error.
+    Raises ValueError if an intron is not found.
     """
     dna = dna_sequence(dna)
     remove = [False] * len(dna)

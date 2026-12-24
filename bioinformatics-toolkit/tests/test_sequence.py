@@ -43,6 +43,12 @@ class SequenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             hamming_distance("A", "AA")
 
+    def test_rejects_non_dna(self):
+        with self.assertRaises(ValueError):
+            hamming_distance("AXZ", "AQZ")
+        with self.assertRaises(ValueError):
+            motif_positions("HELLO", "LL")
+
     def test_subs(self):
         self.assertEqual(motif_positions("AAAA", "AA"), [1, 2, 3])
 

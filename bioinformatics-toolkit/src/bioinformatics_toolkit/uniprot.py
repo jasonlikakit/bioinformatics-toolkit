@@ -1,4 +1,4 @@
-"""Lightweight UniProt REST integration; HTTP is used only for this module."""
+"""Fetch protein sequences from UniProt."""
 
 import re
 import urllib.error

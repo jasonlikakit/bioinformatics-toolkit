@@ -1,4 +1,4 @@
-"""Small, strict FASTA reader and writer."""
+"""FASTA reader and writer."""
 
 from dataclasses import dataclass
 from pathlib import Path

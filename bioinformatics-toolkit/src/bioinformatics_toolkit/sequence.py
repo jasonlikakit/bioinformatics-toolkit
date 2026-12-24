@@ -1,7 +1,6 @@
 """DNA composition, motifs, mutation analysis, and string algorithms.
 
-These functions refactor the original Rosalind practice scripts into reusable
-utilities. Positions returned by motif and restriction-site routines are 1-based.
+Motif and restriction-site positions are 1-based.
 """
 
 from collections import Counter
@@ -61,6 +60,7 @@ def highest_gc(records: Sequence[FastaRecord]) -> tuple[str, float]:
 
 def hamming_distance(first: str, second: str) -> int:
     """HAMM — count mismatched positions in equal-length strings."""
+    first, second = dna_sequence(first), dna_sequence(second)
     if len(first) != len(second):
         raise ValueError("Hamming distance requires equal-length sequences")
     return sum(a != b for a, b in zip(first, second))
@@ -68,8 +68,8 @@ def hamming_distance(first: str, second: str) -> int:
 
 def motif_positions(sequence: str, motif: str) -> list[int]:
     """SUBS — find all overlapping occurrences, using 1-based positions."""
-    if not motif:
-        raise ValueError("Motif must not be empty")
+    sequence = dna_sequence(sequence)
+    motif = dna_sequence(motif, allow_empty=False)
     return [i + 1 for i in range(len(sequence) - len(motif) + 1)
             if sequence.startswith(motif, i)]
 
@@ -95,7 +95,7 @@ def longest_shared_motif(sequences: Sequence[str]) -> str:
     """LCSM — longest exact common substring (lexicographic tie break).
 
     Binary search over motif length; intersect candidate substrings for each
-    tested length. Intended for educational datasets, not whole genomes.
+    tested length.
     """
     if not sequences:
         raise ValueError("At least one sequence is required")
@@ -165,7 +165,7 @@ def kmer_counts(sequence: str, k: int = 4, *, include_zero: bool = True) -> dict
     """KMER — count overlapping k-mers, in lexicographic A,C,G,T order.
 
     Set include_zero=False for a sparse mapping. Dense output is limited to
-    k <= 10 to guard against accidental exponential allocation.
+    k <= 10 because it grows as 4**k.
     """
     sequence = dna_sequence(sequence)
     if k < 1:
