@@ -141,11 +141,8 @@ claim of GPU acceleration or a clinical performance benchmark.
 
 ## Development background
 
-This project originated from Jason Li's independent Rosalind practice (18
-problems completed before packaging). The modular refactor, nine additional
-reference implementations, CLI, tests and documentation were AI-assisted.
-The [learning roadmap](docs/learning-roadmap.md) records the distinction between
-the original practice and the remaining independent reimplementations.
+This project originated from Jason Li's independent Rosalind practice. Aspects of the modular refactor,
+CLI, tests and documentation were AI-assisted.
 
 ## Scope and limitations
 
