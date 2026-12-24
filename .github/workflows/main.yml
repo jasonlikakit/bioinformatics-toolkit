@@ -1,5 +1,0 @@
-git mv bioinformatics-toolkit/README.md bioinformatics-toolkit/pyproject.toml \
-  bioinformatics-toolkit/examples bioinformatics-toolkit/src bioinformatics-toolkit/tests .
-git rm .DS_Store bioinformatics-toolkit/.DS_Store
-git commit -m "Move project files to repository root"
-git push
